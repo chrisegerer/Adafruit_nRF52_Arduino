@@ -261,6 +261,12 @@ BLEAdvertising::BLEAdvertising(void)
   _slow_interval       = BLE_ADV_INTERVAL_SLOW_DFLT;
   _active_interval     = _fast_interval;
 
+  _ch_mask[0]          = 0;
+  _ch_mask[1]          = 0;
+  _ch_mask[2]          = 0;
+  _ch_mask[3]          = 0;
+  _ch_mask[4]          = 0; // all channels enabled
+
   _fast_timeout        = BLE_ADV_FAST_TIMEOUT_DFLT;
   _stop_timeout        = _left_timeout = 0;
   _stop_cb             = NULL;
@@ -294,6 +300,11 @@ void BLEAdvertising::setInterval(uint16_t fast, uint16_t slow)
 void BLEAdvertising::setIntervalMS(uint16_t fast, uint16_t slow)
 {
   setInterval(MS1000TO625(fast), MS1000TO625(slow));
+}
+
+void BLEAdvertising::setChannelMask(ble_gap_ch_mask_t channel_mask)
+{
+  memcpy(_ch_mask, channel_mask, 5);
 }
 
 /**

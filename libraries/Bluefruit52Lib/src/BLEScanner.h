@@ -58,6 +58,8 @@ public:
   void setIntervalMS(uint16_t interval, uint16_t window);
   void restartOnDisconnect(bool enable);
 
+  void setChannelMask(ble_gap_ch_mask_t channel_mask);
+
   void filterRssi(int8_t min_rssi);
   void filterMSD(uint16_t manuf_id);
 

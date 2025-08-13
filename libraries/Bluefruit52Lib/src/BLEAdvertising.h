@@ -129,6 +129,8 @@ public:
   void setInterval  (uint16_t fast, uint16_t slow);
   void setIntervalMS(uint16_t fast, uint16_t slow);
 
+  void setChannelMask(ble_gap_ch_mask_t channel_mask);
+
   uint16_t getInterval(void);
 
   bool setBeacon(BLEBeacon& beacon);
@@ -158,6 +160,8 @@ private:
   uint16_t _fast_interval;   // in 0.625 ms
   uint16_t _slow_interval;   // in 0.625 ms
   uint16_t _active_interval; // in 0.625 ms
+
+  ble_gap_ch_mask_t _ch_mask; // 40 channels, 1 bit per channel, 0 = disable, 1 = enable
 
   uint16_t _fast_timeout; // in second
   uint16_t _stop_timeout; // in second

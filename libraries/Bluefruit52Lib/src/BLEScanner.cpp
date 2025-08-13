@@ -87,6 +87,11 @@ void BLEScanner::setIntervalMS(uint16_t interval, uint16_t window)
   _param.window   = MS1000TO625(window);
 }
 
+void BLEScanner::setChannelMask(ble_gap_ch_mask_t channel_mask)
+{
+  memcpy(_param.channel_mask, channel_mask, 5);
+}
+
 bool BLEScanner::isRunning(void)
 {
   return _runnning;
@@ -119,7 +124,12 @@ bool BLEScanner::start(uint16_t timeout)
 
   _param.timeout = timeout;
 
-  VERIFY_STATUS( sd_ble_gap_scan_start(&_param, &_report_data), false );
+  uint32_t status = sd_ble_gap_scan_start(&_param, &_report_data);
+  if (status != NRF_SUCCESS)
+  {
+    Serial.print("sd_ble_gap_scan_start() failed, status=0x"); Serial.println(status, HEX);
+  }
+  VERIFY_STATUS(status, false );
 
   Bluefruit._startConnLed(); // start blinking
   _runnning = true;

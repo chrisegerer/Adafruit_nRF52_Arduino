@@ -364,6 +364,7 @@ bool BLEAdvertising::_start(uint16_t interval, uint16_t timeout)
     .secondary_phy = BLE_GAP_PHY_AUTO         , // 1 Mbps will be used
       // , .set_id, .scan_req_notification
   };
+  memcpy(adv_para.channel_mask, _ch_mask, sizeof(ble_gap_ch_mask_t));
 
   // gap_adv long-live is required by SD v6
   static ble_gap_adv_data_t gap_adv =

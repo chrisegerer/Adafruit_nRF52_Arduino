@@ -107,6 +107,7 @@ class BLEConnection
     void stopRssi(void);
 
     bool getHvnPacket(void);
+    bool getHvnPacket(TickType_t timeout);
     bool releaseHvnPacket(void);
     bool getWriteCmdPacket(void);
     bool waitForIndicateConfirm(void);

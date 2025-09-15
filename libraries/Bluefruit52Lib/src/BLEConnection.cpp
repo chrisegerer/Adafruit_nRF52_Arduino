@@ -234,6 +234,11 @@ bool BLEConnection::getHvnPacket (void)
   return xSemaphoreTake(_hvn_sem, ms2tick(BLE_GENERIC_TIMEOUT));
 }
 
+bool BLEConnection::getHvnPacket (TickType_t timeout)
+{
+  return xSemaphoreTake(_hvn_sem, timeout);
+}
+
 bool BLEConnection::releaseHvnPacket(void)
 {
   return xSemaphoreGive(_hvn_sem);

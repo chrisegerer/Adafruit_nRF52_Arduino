@@ -706,6 +706,11 @@ bool BLECharacteristic::notifyEnabled(uint16_t conn_hdl)
 
 bool BLECharacteristic::notify(uint16_t conn_hdl, const void* data, uint16_t len)
 {
+  return notify(conn_hdl, data, len, BLE_GENERIC_TIMEOUT);
+}
+
+bool BLECharacteristic::notify(uint16_t conn_hdl, const void* data, uint16_t len, TickType_t timeout)
+{
   VERIFY( _properties.notify );
 
   // use default conn handle if not passed
@@ -725,7 +730,7 @@ bool BLECharacteristic::notify(uint16_t conn_hdl, const void* data, uint16_t len
     while ( remaining )
     {
       // Failed if there is no free buffer
-      if ( !conn->getHvnPacket() ) return false;
+      if ( !conn->getHvnPacket(timeout) ) return false;
 
       uint16_t packet_len = min16(max_payload, remaining);
 
@@ -795,6 +800,11 @@ bool BLECharacteristic::notify32(uint16_t conn_hdl, float num)
 bool BLECharacteristic::notify(const void* data, uint16_t len)
 {
   return notify(BLE_CONN_HANDLE_INVALID, data, len);
+}
+
+bool BLECharacteristic::notify(const void* data, uint16_t len, TickType_t timeout)
+{
+  return notify(BLE_CONN_HANDLE_INVALID, data, len, timeout);
 }
 
 bool BLECharacteristic::notify(const char* str)

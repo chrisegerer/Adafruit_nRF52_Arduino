@@ -143,6 +143,7 @@ class BLECharacteristic
     /*------------- Notify -------------*/
 //    bool notify   (void);
     bool notify   (const void* data, uint16_t len);
+    bool notify   (const void* data, uint16_t len, TickType_t timeout);
     bool notify   (const char* str);
 
     bool notify8  (uint8_t  num);
@@ -154,6 +155,7 @@ class BLECharacteristic
     /*------------- Notify multiple connections -------------*/
 //    bool notify   (uint16_t conn_hdl);
     bool notify   (uint16_t conn_hdl, const void* data, uint16_t len);
+    bool notify   (uint16_t conn_hdl, const void* data, uint16_t len, TickType_t timeout);
     bool notify   (uint16_t conn_hdl, const char* str);
 
     bool notify8  (uint16_t conn_hdl, uint8_t  num);
